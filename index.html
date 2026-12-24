@@ -5,200 +5,182 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>14.42 PS5 Jailbreak Countdown</title>
-  <meta name="theme-color" content="#030406" />
+  <meta name="theme-color" content="#0a0a0c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #030406;
-      --xmas-red: 225, 45, 57;
-      --xmas-green: 22, 163, 74;
-      --xmas-gold: 245, 198, 108;
-      --xmas-ice: 215, 234, 255;
+      --bg: #0a0a0c;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --accent: 245, 184, 92;
+      --holly: 94, 196, 125;
+      --berry: 214, 72, 72;
+      --text-hi: #f6f6f7;
+      --text-mid: rgba(246, 246, 247, 0.62);
+      --text-lo: rgba(246, 246, 247, 0.4);
       --discord: 88, 101, 242;
-      --text-hi: #ffffff;
-      --text-lo: #d6c9b8;
     }
 
-    html, body {
-      height: 100%; background: var(--bg); color: var(--text-hi);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
-    }
+    html, body { height: 100%; }
 
     body {
-      position: relative; display: grid; place-items: center;
-      min-height: 100svh; padding: clamp(3.25rem, 6vw, 4.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
-      isolation: isolate;
+      background: var(--bg); color: var(--text-hi);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
+      display: grid; place-items: center;
+      min-height: 100svh; padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
     }
 
-    .aura {
-      position: fixed; inset: -25vmax; z-index: -3; pointer-events: none;
+    .glow {
+      position: fixed; top: -20vmax; left: 50%; transform: translateX(-50%); z-index: 0; pointer-events: none;
+      width: 70vmax; height: 50vmax;
       background:
-        radial-gradient(40vmax 26vmax at 36% 36%, rgba(var(--xmas-red), 0.16), transparent 68%),
-        radial-gradient(42vmax 28vmax at 66% 42%, rgba(var(--xmas-green), 0.15), transparent 70%),
-        radial-gradient(30vmax 20vmax at 50% 62%, rgba(var(--xmas-gold), 0.09), transparent 72%);
-      filter: blur(54px); animation: breathe 10s ease-in-out infinite alternate;
+        radial-gradient(closest-side at 40% 50%, rgba(var(--accent), 0.1), transparent 70%),
+        radial-gradient(closest-side at 65% 55%, rgba(var(--holly), 0.07), transparent 70%),
+        radial-gradient(closest-side at 50% 65%, rgba(var(--berry), 0.05), transparent 72%);
+      filter: blur(10px);
     }
 
-    #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-    .vignette {
-      position: fixed; inset: 0; z-index: -2; pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
-    }
-
-    .lights { position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 3; pointer-events: none; overflow: hidden; }
-    .lights-wire { position: absolute; top: 0; left: 0; width: 100%; height: 36px; pointer-events: none; }
-    .lights-row { position: relative; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; padding: 0 24px; }
-
-    .bulb {
-      --bulb-color: rgb(var(--xmas-gold)); position: relative; width: 7px; height: 11px; margin-top: 0;
-      border-radius: 45% 45% 55% 55%; background: radial-gradient(circle at 35% 35%, #ffffff, var(--bulb-color) 55%);
-      box-shadow: 0 0 8px 2px color-mix(in srgb, var(--bulb-color) 75%, transparent),
-                  0 0 22px 5px color-mix(in srgb, var(--bulb-color) 34%, transparent);
-      transform: translateY(var(--drop, 0px));
-      animation: twinkle var(--twinkle-dur, 2.8s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
-      opacity: 0.92;
-    }
-    .bulb::before { content: ""; position: absolute; top: -4px; left: 50%; width: 5px; height: 4px; transform: translateX(-50%); border-radius: 2px 2px 0 0; background: #23262b; }
-    .bulb.red { --bulb-color: #ff4757; }
-    .bulb.green { --bulb-color: #2ed573; }
-    .bulb.gold { --bulb-color: #ffd166; }
-    .bulb.ice { --bulb-color: #d8eeff; }
-
-    .stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 760px; gap: clamp(1.75rem, 4.4vh, 3.1rem); }
-    .header { display: flex; flex-direction: column; align-items: center; gap: clamp(0.55rem, 1.5vh, 0.95rem); text-align: center; }
+    .stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 640px; gap: clamp(2.25rem, 5vh, 3.25rem); }
+    .header { display: flex; flex-direction: column; align-items: center; gap: clamp(0.9rem, 2vh, 1.25rem); text-align: center; }
 
     /* Timezone display bar */
     .tz-display {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.45rem 1rem; border-radius: 999px;
-      border: 1px solid rgba(var(--xmas-gold), 0.28);
-      background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.35));
-      font-size: clamp(0.72rem, 1.4vw, 0.82rem); font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(var(--xmas-gold), 0.95);
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 20px rgba(var(--xmas-gold), 0.1);
+      padding: 0.45rem 0.95rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--text-mid);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-
-    .tz-display .tz-label { color: rgba(255, 255, 255, 0.5); font-weight: 600; letter-spacing: 0.08em; }
-    .tz-display .tz-value { color: var(--text-hi); font-weight: 800; }
+    .tz-display:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+    .tz-display .tz-value { color: var(--text-hi); font-weight: 650; }
     .tz-display .tz-change {
-      background: none; border: none; color: rgba(var(--xmas-gold), 0.8);
-      font: inherit; font-size: 0.72rem; cursor: pointer; padding: 0;
-      text-decoration: underline; text-underline-offset: 2px;
+      background: none; border: none; color: rgb(var(--accent));
+      font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; padding: 0 0 0 0.3rem;
+      border-left: 1px solid var(--border); padding-left: 0.6rem;
     }
     .tz-display .tz-change:hover { color: var(--text-hi); }
 
-    /* Dropdown (hidden until change clicked) */
+    /* Dropdown */
     .tz-picker {
       display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-      margin-top: 10px; width: min(360px, 90vw); background: #0a0b0e;
-      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px;
-      box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.9), 0 0 40px rgba(var(--xmas-gold), 0.1);
-      overflow: hidden; z-index: 50; backdrop-filter: blur(12px);
+      margin-top: 10px; width: min(340px, 90vw); background: #121214;
+      border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+      overflow: hidden; z-index: 50;
     }
     .tz-picker.open { display: block; }
 
-    .tz-picker__header { padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0,0,0,0.4); }
+    .tz-picker__header { padding: 0.75rem; border-bottom: 1px solid var(--border); }
     .tz-picker__search {
-      width: 100%; padding: 0.5rem 0.75rem; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15); background: #050608;
-      color: var(--text-hi); font: inherit; outline: none;
+      width: 100%; padding: 0.5rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--border); background: #0a0a0c;
+      color: var(--text-hi); font: inherit; font-size: 0.85rem; outline: none;
     }
-    .tz-picker__search::placeholder { color: rgba(255, 255, 255, 0.35); }
-    .tz-picker__search:focus { border-color: rgba(var(--xmas-gold), 0.5); }
+    .tz-picker__search::placeholder { color: var(--text-lo); }
+    .tz-picker__search:focus { border-color: rgba(var(--accent), 0.5); }
 
-    .tz-picker__list { max-height: 260px; overflow-y: auto; padding: 0.25rem 0; }
+    .tz-picker__list { max-height: 260px; overflow-y: auto; padding: 0.25rem; }
     .tz-option {
-      display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem;
-      color: rgba(255, 255, 255, 0.85); cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+      display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.75rem; border-radius: 8px;
+      color: var(--text-mid); cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
       border: none; background: transparent; width: 100%; text-align: left;
-      font-size: 0.88rem; font-weight: 600;
+      font-size: 0.85rem; font-weight: 550;
     }
-    .tz-option:hover, .tz-option:focus-visible { background: rgba(var(--xmas-gold), 0.12); color: #fff; outline: none; }
-    .tz-option.selected { background: rgba(var(--xmas-gold), 0.2); color: #fff; }
-    .tz-option__time { margin-left: auto; font-size: 0.8rem; font-weight: 700; color: rgba(var(--xmas-gold), 0.9); }
-    .tz-empty { padding: 0.9rem 1rem; color: rgba(255, 255, 255, 0.45); font-size: 0.85rem; text-align: center; }
+    .tz-option:hover, .tz-option:focus-visible { background: var(--surface-hover); color: var(--text-hi); outline: none; }
+    .tz-option.selected { background: rgba(var(--accent), 0.12); color: var(--text-hi); }
+    .tz-option__time { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: rgb(var(--accent)); }
 
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem;
-      border-radius: 999px; font-size: clamp(0.62rem, 1.2vw, 0.72rem); font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase; color: rgba(var(--xmas-gold), 0.92);
-      background: linear-gradient(135deg, rgba(var(--xmas-red), 0.14), rgba(var(--xmas-green), 0.12));
-      border: 1px solid rgba(var(--xmas-gold), 0.24); box-shadow: 0 0 24px rgba(var(--xmas-gold), 0.1);
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.75rem;
+      border-radius: 999px; font-size: 0.68rem; font-weight: 650;
+      letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--accent));
+      background: rgba(var(--accent), 0.1); border: 1px solid rgba(var(--accent), 0.22);
     }
-    .eyebrow .flake { color: rgba(var(--xmas-ice), 0.9); font-size: 0.85em; line-height: 1; }
+    .eyebrow .flake { font-size: 0.9em; line-height: 1; }
+    .eyebrow .flake.holly { color: rgba(var(--holly), 0.85); }
+    .eyebrow .flake.berry { color: rgba(var(--berry), 0.85); }
+    .heading .tree { margin-right: 0.3em; }
 
-    .heading { font-size: clamp(1.05rem, 2.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: rgba(255, 250, 242, 0.88); text-shadow: 0 0 26px rgba(var(--xmas-gold), 0.22), 0 0 42px rgba(var(--xmas-red), 0.18); }
+    .heading { font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; color: var(--text-mid); max-width: 30ch; }
 
     .countdown {
-      display: flex; align-items: flex-start; justify-content: center; gap: clamp(0.15em, 0.22em, 0.28em);
-      font-size: clamp(3.4rem, 13vw, 8.75rem); font-weight: 800; line-height: 0.96;
-      letter-spacing: -0.045em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "cv11" 1;
+      display: flex; align-items: stretch; justify-content: center; gap: clamp(0.5rem, 1.6vw, 0.85rem);
+      font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
       user-select: none; text-align: center;
-      filter: drop-shadow(0 0 34px rgba(var(--xmas-gold), 0.18)) drop-shadow(0 0 60px rgba(var(--xmas-red), 0.14));
-      transition: filter 0.8s ease;
     }
-    .unit { display: flex; flex-direction: column; align-items: center; gap: clamp(0.35rem, 1.1vh, 0.65rem); }
-    .segment { background: linear-gradient(180deg, #ffffff 12%, #f4ede1 62%, #c9b79c 118%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .label { font-size: clamp(0.62rem, 1.25vw, 0.78rem); font-weight: 600; line-height: 1; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; color: rgba(236, 222, 200, 0.68); }
-    .sep { background: linear-gradient(180deg, rgba(var(--xmas-gold), 0.95), rgba(var(--xmas-red), 0.8)); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateY(-0.07em); animation: pulse-sep 1s ease-in-out infinite; }
+    .unit {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: clamp(1rem, 3vw, 1.6rem) clamp(1.1rem, 4vw, 2rem);
+      border-radius: clamp(14px, 2vw, 18px);
+      background: var(--surface); border: 1px solid var(--border);
+      min-width: clamp(4.2rem, 16vw, 6.4rem);
+    }
+    .segment { font-size: clamp(2.5rem, 10vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--text-hi); }
+    .label { font-size: 0.66rem; font-weight: 600; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-lo); }
+    .sep { align-self: center; font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; color: var(--text-lo); padding-bottom: 1.6em; }
 
-    .card-link { display: block; width: min(620px, 100%); text-decoration: none; border-radius: clamp(16px, 2.4vw, 22px); outline: none; cursor: pointer; }
-    .card-wrap { position: relative; width: 100%; border-radius: clamp(16px, 2.4vw, 22px); padding: 1px; background: linear-gradient(135deg, rgba(var(--xmas-red), 0.42) 0%, rgba(var(--xmas-gold), 0.34) 38%, rgba(255, 255, 255, 0.14) 55%, rgba(var(--xmas-green), 0.42) 100%); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.96), 0 0 68px -18px rgba(var(--xmas-red), 0.24), 0 0 80px -22px rgba(var(--xmas-green), 0.22); transition: box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease; }
-    .card-wrap.discord { background: linear-gradient(135deg, rgba(var(--discord), 0.45) 0%, rgba(67, 88, 208, 0.40) 38%, rgba(255, 255, 255, 0.14) 55%, rgba(var(--discord), 0.45) 100%); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.96), 0 0 68px -18px rgba(var(--discord), 0.28), 0 0 80px -22px rgba(var(--discord), 0.25); }
-    .card-link:hover .card-wrap.discord, .card-link:focus-visible .card-wrap.discord { background: linear-gradient(135deg, rgba(var(--discord), 0.70) 0%, rgba(67, 88, 208, 0.60) 45%, rgba(var(--discord), 0.70) 100%); box-shadow: 0 34px 95px -20px rgba(0, 0, 0, 0.96), 0 0 84px -12px rgba(var(--discord), 0.42), 0 0 92px -14px rgba(var(--discord), 0.38); }
-    .card-link:hover .card-wrap, .card-link:focus-visible .card-wrap { transform: translateY(-2px); background: linear-gradient(135deg, rgba(var(--xmas-red), 0.65) 0%, rgba(var(--xmas-gold), 0.55) 45%, rgba(var(--xmas-green), 0.62) 100%); box-shadow: 0 34px 95px -20px rgba(0, 0, 0, 0.96), 0 0 84px -12px rgba(var(--xmas-red), 0.36), 0 0 92px -14px rgba(var(--xmas-green), 0.32); }
-    .card-link:hover .santa-hat, .card-link:focus-visible .santa-hat { transform: rotate(22deg) translateY(-2px); }
-    .card-link:focus-visible .card-wrap { outline: 2px solid rgba(var(--xmas-gold), 0.8); outline-offset: 4px; }
-    .card-link:focus-visible .card-wrap.discord { outline-color: rgba(var(--discord), 0.8); }
+    .progress { width: 100%; max-width: 420px; height: 3px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, rgb(var(--berry)), rgb(var(--accent)), rgb(var(--holly))); border-radius: 999px; transition: width 0.8s linear; }
 
-    .snow-cap { position: absolute; top: -6px; left: 0; right: 0; height: 16px; pointer-events: none; z-index: 2; opacity: 0.92; filter: drop-shadow(0 2px 6px rgba(215, 234, 255, 0.28)); }
-    .santa-hat { position: absolute; top: -28px; right: -18px; width: clamp(50px, 9vw, 66px); height: auto; transform: rotate(18deg); pointer-events: none; z-index: 3; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72)); transition: transform 0.35s ease; }
+    .links { display: flex; flex-direction: column; width: 100%; gap: 0.65rem; }
 
-    .progress { position: absolute; top: 0; left: 0; right: 0; height: 2.5px; border-radius: 999px; overflow: hidden; pointer-events: none; margin: 0 clamp(16px, 2.4vw, 22px); z-index: 2; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(-45deg, rgba(255, 255, 255, 0.30) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 255, 255, 0.30) 75%, transparent 75%, transparent), linear-gradient(90deg, rgb(var(--xmas-green)), rgb(var(--xmas-gold)), rgb(var(--xmas-red))); background-size: 16px 16px, 100% 100%; box-shadow: 0 0 14px rgba(var(--xmas-gold), 0.78); transition: width 0.8s linear; animation: candy-scroll 1.6s linear infinite; }
+    .card-link {
+      display: flex; align-items: center; gap: 0.9rem; width: 100%; padding: clamp(0.85rem, 2.4vw, 1.1rem) clamp(1rem, 3vw, 1.25rem);
+      border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+      text-decoration: none; color: var(--text-hi); transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .card-link:hover, .card-link:focus-visible { border-color: var(--border-hover); background: var(--surface-hover); transform: translateY(-1px); outline: none; }
+    .card-link:focus-visible { outline: 2px solid rgba(var(--accent), 0.6); outline-offset: 2px; }
 
-    .card { width: 100%; background: #000000; border-radius: calc(clamp(16px, 2.4vw, 22px) - 1px); padding: clamp(6px, 1.4vw, 12px); overflow: hidden; }
-    .card img { display: block; width: 100%; height: auto; border-radius: calc(clamp(12px, 1.8vw, 16px)); }
+    .card-link img.thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+    .card-link .icon-wrap { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: rgba(255, 255, 255, 0.05); }
+    .card-link.discord .icon-wrap { background: rgba(var(--discord), 0.14); }
 
-    body.done .aura { background: radial-gradient(46vmax 30vmax at 36% 36%, rgba(var(--xmas-red), 0.30), transparent 68%), radial-gradient(46vmax 30vmax at 64% 44%, rgba(var(--xmas-green), 0.28), transparent 70%), radial-gradient(36vmax 24vmax at 50% 60%, rgba(var(--xmas-gold), 0.22), transparent 70%); animation-duration: 4s; }
-    body.done .countdown { filter: drop-shadow(0 0 42px rgba(var(--xmas-gold), 0.55)) drop-shadow(0 0 70px rgba(var(--xmas-red), 0.38)); }
-    body.done .sep { animation: none; opacity: 1; }
-    body.done .card-wrap { box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.96), 0 0 95px -8px rgba(var(--xmas-gold), 0.42), 0 0 110px -12px rgba(var(--xmas-red), 0.34); }
+    .card-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+    .card-title { font-weight: 650; font-size: 0.95rem; letter-spacing: -0.005em; }
+    .card-sub { font-size: 0.8rem; color: var(--text-lo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    @keyframes pulse-sep { 0%, 100% { opacity: 0.96; } 50% { opacity: 0.38; } }
-    @keyframes breathe { 0% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.84; } 100% { transform: scale(1.07) translate3d(0, -1.5%, 0); opacity: 1; } }
-    @keyframes twinkle { 0% { opacity: 0.42; filter: brightness(0.75); } 100% { opacity: 1; filter: brightness(1.22); } }
-    @keyframes candy-scroll { 0% { background-position: 0 0, 0 0; } 100% { background-position: 16px 0, 0 0; } }
+    .card-arrow { margin-left: auto; color: var(--text-lo); flex-shrink: 0; }
 
-    @media (prefers-reduced-motion: reduce) { .aura, .sep, .bulb, .progress-bar { animation: none; } .progress-bar { transition: none; } }
-    @media (max-width: 480px) { body { padding-top: 3.5rem; } .stage { gap: 1.65rem; } .countdown { font-size: clamp(2.85rem, 15.5vw, 4.2rem); letter-spacing: -0.04em; } .santa-hat { top: -22px; right: -12px; width: 46px; } }
+    .tweet-card {
+      width: 100%; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      overflow: hidden; text-decoration: none; display: block; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tweet-card:hover, .tweet-card:focus-visible { border-color: var(--border-hover); transform: translateY(-1px); outline: none; }
+    .tweet-card img { display: block; width: 100%; height: auto; }
+
+    body.done .eyebrow { color: #4ade80; background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.3); }
+    body.done .unit { border-color: rgba(var(--accent), 0.3); }
+
+    @media (prefers-reduced-motion: reduce) { .progress-bar { transition: none; } }
+    @media (max-width: 480px) {
+      body { padding-top: 3rem; }
+      .stage { gap: 1.75rem; }
+      .unit { min-width: 3.6rem; padding: 0.8rem 0.65rem; }
+      .segment { font-size: clamp(2.1rem, 13vw, 3rem); }
+      .sep { padding-bottom: 1.3em; }
+    }
   </style>
 </head>
 
 <body>
-  <div class="aura" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
-
-  <div class="lights" aria-hidden="true">
-    <svg class="lights-wire" viewBox="0 0 1000 36" preserveAspectRatio="none">
-      <path d="M 0 6 Q 500 30 1000 6" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.5" />
-    </svg>
-    <div class="lights-row" id="lightsRow"></div>
-  </div>
 
   <main class="stage">
     <div class="header">
       <div class="tz-display" id="tzDisplay">
-        <span class="tz-label">Current time zone:</span>
+        <span>Your time:</span>
         <span class="tz-value" id="tzValue">Detecting…</span>
         <button class="tz-change" id="tzChange" type="button">change</button>
       </div>
@@ -211,11 +193,12 @@
       </div>
 
       <div class="eyebrow" id="eyebrow">
-        <span class="flake" aria-hidden="true">❄</span>
+        <span class="flake berry" aria-hidden="true">❄</span>
         <span id="eyebrowText">Detecting your region…</span>
-        <span class="flake" aria-hidden="true">❄</span>
+        <span class="flake holly" aria-hidden="true">❄</span>
       </div>
-      <h1 class="heading">14.42 PS5 Jailbreak Release Countdown</h1>
+      <h1 class="heading"><span class="tree" aria-hidden="true">🎄</span> 14.42 PS5 Jailbreak Release Countdown</h1>
+
       <div class="countdown" id="countdown" role="timer" aria-live="off">
         <div class="unit">
           <span class="segment" id="hours">00</span>
@@ -232,91 +215,63 @@
           <span class="label">Secs</span>
         </div>
       </div>
+
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
     </div>
 
-    <a class="card-link" href="https://x.com/couldbeautism/status/2135538928954626527" target="_blank" rel="noopener noreferrer" aria-label="View post on X">
-      <div class="card-wrap">
-        <svg class="snow-cap" viewBox="0 0 620 18" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f7fbff" stop-opacity="0.96" /><stop offset="100%" stop-color="#c9dcf0" stop-opacity="0.72" />
-          </linearGradient></defs>
-          <path d="M18 8 C26 0, 44 0, 56 6 C68 1, 86 2, 98 8 C110 3, 128 3, 142 8 C136 12, 118 11, 104 9 C84 12, 62 12, 44 10 C30 13, 16 12, 18 8 Z" fill="url(#snowGrad)" />
-          <path d="M472 8 C484 2, 502 1, 514 7 C528 0, 548 0, 562 6 C576 1, 594 3, 602 9 C592 13, 576 11, 560 10 C542 13, 520 12, 504 10 C490 12, 474 11, 472 8 Z" fill="url(#snowGrad)" />
-        </svg>
-        <svg class="santa-hat" viewBox="0 0 96 76" aria-hidden="true">
-          <defs>
-            <linearGradient id="hatRed" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#ff4d5a" /><stop offset="55%" stop-color="#d72638" /><stop offset="100%" stop-color="#8c1121" /></linearGradient>
-            <linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#d7e1ec" /></linearGradient>
-          </defs>
-          <path d="M14 54 C18 22, 46 6, 68 18 C78 23, 81 36, 78 46 C73 36, 64 29, 58 29 C54 38, 60 47, 64 54 Z" fill="url(#hatRed)" />
-          <circle cx="80" cy="48" r="9.5" fill="url(#hatFur)" />
-          <path d="M8 52 C8 47, 15 46, 24 47 C36 45, 50 45, 62 47 C68 48, 72 51, 71 57 C70 63, 63 65, 54 64 C40 66, 26 65, 16 64 C9 63, 7 58, 8 52 Z" fill="url(#hatFur)" />
-        </svg>
-        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
-        <div class="card"><img src="tweet.png?v=3" alt="Jailbreak announcement thread" /></div>
-      </div>
+    <a class="tweet-card" href="https://x.com/couldbeautism/status/2135538928954626527" target="_blank" rel="noopener noreferrer" aria-label="View post on X">
+      <img src="tweet.png?v=4" alt="Jailbreak announcement thread" />
     </a>
 
-    <a class="card-link" href="https://discord.gg/wtuBpuy7P" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">
-      <div class="card-wrap discord">
-        <svg class="snow-cap" viewBox="0 0 620 18" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="snowGrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fbff" stop-opacity="0.96" /><stop offset="100%" stop-color="#c9dcf0" stop-opacity="0.72" /></linearGradient></defs>
-          <path d="M18 8 C26 0, 44 0, 56 6 C68 1, 86 2, 98 8 C110 3, 128 3, 142 8 C136 12, 118 11, 104 9 C84 12, 62 12, 44 10 C30 13, 16 12, 18 8 Z" fill="url(#snowGrad2)" />
-          <path d="M472 8 C484 2, 502 1, 514 7 C528 0, 548 0, 562 6 C576 1, 594 3, 602 9 C592 13, 576 11, 560 10 C542 13, 520 12, 504 10 C490 12, 474 11, 472 8 Z" fill="url(#snowGrad2)" />
-        </svg>
-        <svg class="santa-hat" viewBox="0 0 96 76" aria-hidden="true">
-          <defs>
-            <linearGradient id="hatRed2" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#ff4d5a" /><stop offset="55%" stop-color="#d72638" /><stop offset="100%" stop-color="#8c1121" /></linearGradient>
-            <linearGradient id="hatFur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#d7e1ec" /></linearGradient>
-          </defs>
-          <path d="M14 54 C18 22, 46 6, 68 18 C78 23, 81 36, 78 46 C73 36, 64 29, 58 29 C54 38, 60 47, 64 54 Z" fill="url(#hatRed2)" />
-          <circle cx="80" cy="48" r="9.5" fill="url(#hatFur2)" />
-          <path d="M8 52 C8 47, 15 46, 24 47 C36 45, 50 45, 62 47 C68 48, 72 51, 71 57 C70 63, 63 65, 54 64 C40 66, 26 65, 16 64 C9 63, 7 58, 8 52 Z" fill="url(#hatFur2)" />
-        </svg>
-        <div class="card">
-          <div style="display:flex; align-items:center; gap:14px; padding:clamp(14px, 3vw, 22px); text-align:left;">
-            <svg width="34" height="34" viewBox="0 0 34 34" fill="#fff" aria-hidden="true" style="flex-shrink:0;">
-              <path d="M17.021 0C7.624 0 0 7.626 0 17.026c0 6.548 3.868 12.123 9.292 14.662v-3.154h3.583v-4.279H9.292c-1.733-.001-2.772-.81-2.772-1.821v-1.952c0-1.011.632-1.584 1.658-1.794 2.205-.441 3.828-1.218 3.828-1.218-1.015-.726-2.167-1.13-2.167-1.938 0-.392.253-.624.492-.736 1.76-.081 3.617.572 3.617.572 1.435 1.06 3.177 1.485 4.994 1.075.457-.756.797-1.425 1.35-1.873-2.842-.327-5.833-1.195-5.833-5.628 0-1.245.446-2.266 1.181-3.07-.121-.301-.536-1.508.114-2.959 0 0 .959-.276 3.143 1.177a9.58 9.58 0 0 1 2.868-.276c2.152 0 4.186.675 5.82 1.787-.148-.443-.23-.943-.034-1.617.935-.33 1.957-.571 3.05-.571 2.348 0 4.27 1.395 4.27 3.118 0 1.815-.676 3.437-1.74 4.577 2.129-.274 4.258.731 4.258 2.437 0 1.76-1.042 3.247-2.371 3.527.68.446 1.475.782 2.337.798 1.491-.114 2.782-.687 3.64-1.617-1.273 1.527-2.96 2.437-4.944 2.437-.604 0-1.187-.035-1.764-.097 1.573.868 3.397 1.418 5.392 1.418C26.421 29.152 34 23.532 34 17.026 34 7.626 26.421 0 17.021 0" />
-            </svg>
-            <div>
-              <div style="font-weight:700; font-size:clamp(0.95rem, 2vw, 1.1rem); letter-spacing:-0.01em;">Join My Discord Server</div>
-              <div style="font-size:clamp(0.75rem, 1.5vw, 0.85rem); color:rgba(255,255,255,0.7);">discord.gg/wtuBpuy7P</div>
-            </div>
-          </div>
+    <div class="links">
+      <a class="card-link" href="https://x.com/devKrims" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
         </div>
-      </div>
-    </a>
+        <div class="card-text">
+          <span class="card-title">Follow on X</span>
+          <span class="card-sub">@devKrims</span>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+      </a>
+
+      <a class="card-link discord" href="https://discord.gg/wtuBpuy7P" target="_blank" rel="noopener noreferrer">
+        <div class="icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 34 34" fill="#fff" aria-hidden="true">
+            <path d="M17.021 0C7.624 0 0 7.626 0 17.026c0 6.548 3.868 12.123 9.292 14.662v-3.154h3.583v-4.279H9.292c-1.733-.001-2.772-.81-2.772-1.821v-1.952c0-1.011.632-1.584 1.658-1.794 2.205-.441 3.828-1.218 3.828-1.218-1.015-.726-2.167-1.13-2.167-1.938 0-.392.253-.624.492-.736 1.76-.081 3.617.572 3.617.572 1.435 1.06 3.177 1.485 4.994 1.075.457-.756.797-1.425 1.35-1.873-2.842-.327-5.833-1.195-5.833-5.628 0-1.245.446-2.266 1.181-3.07-.121-.301-.536-1.508.114-2.959 0 0 .959-.276 3.143 1.177a9.58 9.58 0 0 1 2.868-.276c2.152 0 4.186.675 5.82 1.787-.148-.443-.23-.943-.034-1.617.935-.33 1.957-.571 3.05-.571 2.348 0 4.27 1.395 4.27 3.118 0 1.815-.676 3.437-1.74 4.577 2.129-.274 4.258.731 4.258 2.437 0 1.76-1.042 3.247-2.371 3.527.68.446 1.475.782 2.337.798 1.491-.114 2.782-.687 3.64-1.617-1.273 1.527-2.96 2.437-4.944 2.437-.604 0-1.187-.035-1.764-.097 1.573.868 3.397 1.418 5.392 1.418C26.421 29.152 34 23.532 34 17.026 34 7.626 26.421 0 17.021 0" />
+          </svg>
+        </div>
+        <div class="card-text">
+          <span class="card-title">Join Discord</span>
+          <span class="card-sub">discord.gg/wtuBpuy7P</span>
+        </div>
+        <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+      </a>
+    </div>
   </main>
 
   <script>
     // ==================== REGIONAL DROP CONFIG ====================
-    // Each region drops at its own listed local time (converted to UTC).
-    // Edit the "target" (UTC) values if you want different drop times.
     const REGIONS = [
-      { key: "la",       label: "LA",                      tz: "America/Los_Angeles", target: "2026-12-24T14:00:00Z", local: "6:00am Dec 24th"  },
-      { key: "denver",   label: "Denver",                  tz: "America/Denver",      target: "2026-12-24T14:00:00Z", local: "7:00am Dec 24th"  },
-      { key: "chicago",  label: "Chicago",                 tz: "America/Chicago",     target: "2026-12-24T14:00:00Z", local: "8:00am Dec 24th"  },
-      { key: "new-york", label: "New York",                tz: "America/New_York",    target: "2026-12-24T14:00:00Z", local: "9:00am Dec 24th"  },
-      { key: "brasilia", label: "Brazil (Brasilia)",       tz: "America/Sao_Paulo",   target: "2026-12-24T14:00:00Z", local: "11:00am Dec 24th" },
-      { key: "uk",       label: "UK",                      tz: "Europe/London",       target: "2026-12-24T14:00:00Z", local: "2:00pm Dec 24th"  },
-      { key: "eu",       label: "France, Germany",         tz: "Europe/Berlin",       target: "2026-12-24T14:00:00Z", local: "3:00pm Dec 24th"  },
-      { key: "dubai",    label: "Dubai",                   tz: "Asia/Dubai",          target: "2026-12-24T14:00:00Z", local: "6:00pm Dec 24th"  },
-      { key: "india",    label: "India",                   tz: "Asia/Kolkata",        target: "2026-12-24T14:00:00Z", local: "7:30pm Dec 24th"  },
-      { key: "cn-sg",    label: "China, Singapore",       tz: "Asia/Shanghai",       target: "2026-12-24T14:00:00Z", local: "10:00pm Dec 24th" },
-      { key: "jp-kr",    label: "Japan, South Korea",     tz: "Asia/Tokyo",          target: "2026-12-24T14:00:00Z", local: "11:00pm Dec 24th" },
-      { key: "brisbane", label: "Brisbane (AEST)",        tz: "Australia/Brisbane",  target: "2026-12-24T14:00:00Z", local: "12:00AM Dec 25th" },
-      { key: "au",       label: "Sydney, Melbourne",      tz: "Australia/Sydney",    target: "2026-12-24T14:00:00Z", local: "1:00AM Dec 25th"  },
-      { key: "nz",       label: "New Zealand",            tz: "Pacific/Auckland",    target: "2026-12-24T14:00:00Z", local: "3:00AM Dec 25th"  },
+      { key: "la",       label: "LA",                tz: "America/Los_Angeles", target: "2026-12-24T14:00:00Z", local: "6:00am Dec 24th"  },
+      { key: "denver",   label: "Denver",            tz: "America/Denver",      target: "2026-12-24T14:00:00Z", local: "7:00am Dec 24th"  },
+      { key: "chicago",  label: "Chicago",           tz: "America/Chicago",     target: "2026-12-24T14:00:00Z", local: "8:00am Dec 24th"  },
+      { key: "new-york", label: "New York",          tz: "America/New_York",    target: "2026-12-24T14:00:00Z", local: "9:00am Dec 24th"  },
+      { key: "brasilia", label: "Brazil (Brasilia)", tz: "America/Sao_Paulo",   target: "2026-12-24T14:00:00Z", local: "11:00am Dec 24th" },
+      { key: "uk",       label: "UK",                tz: "Europe/London",       target: "2026-12-24T14:00:00Z", local: "2:00pm Dec 24th"  },
+      { key: "eu",       label: "France, Germany",   tz: "Europe/Berlin",       target: "2026-12-24T14:00:00Z", local: "3:00pm Dec 24th"  },
+      { key: "dubai",    label: "Dubai",             tz: "Asia/Dubai",          target: "2026-12-24T14:00:00Z", local: "6:00pm Dec 24th"  },
+      { key: "india",    label: "India",             tz: "Asia/Kolkata",        target: "2026-12-24T14:00:00Z", local: "7:30pm Dec 24th"  },
+      { key: "cn-sg",    label: "China, Singapore",  tz: "Asia/Shanghai",       target: "2026-12-24T14:00:00Z", local: "10:00pm Dec 24th" },
+      { key: "jp-kr",    label: "Japan, South Korea", tz: "Asia/Tokyo",         target: "2026-12-24T14:00:00Z", local: "11:00pm Dec 24th" },
+      { key: "brisbane", label: "Brisbane (AEST)",   tz: "Australia/Brisbane",  target: "2026-12-24T14:00:00Z", local: "12:00AM Dec 25th" },
+      { key: "au",       label: "Sydney, Melbourne", tz: "Australia/Sydney",    target: "2026-12-24T14:00:00Z", local: "1:00AM Dec 25th"  },
+      { key: "nz",       label: "New Zealand",       tz: "Pacific/Auckland",    target: "2026-12-24T14:00:00Z", local: "3:00AM Dec 25th"  },
     ];
 
     const REGION_BY_KEY = {};
-    const REGION_BY_TZ = {};
-    REGIONS.forEach((r) => {
-      REGION_BY_KEY[r.key] = r;
-      REGION_BY_TZ[r.tz] = r;
-    });
-
-    // IANA → region key (for auto-detect)
     const TZ_TO_REGION = {
       "America/Los_Angeles": "la", "America/Denver": "denver", "America/Chicago": "chicago",
       "America/New_York": "new-york", "America/Sao_Paulo": "brasilia",
@@ -327,6 +282,7 @@
       "Australia/Brisbane": "brisbane", "Australia/Sydney": "au", "Australia/Melbourne": "au",
       "Pacific/Auckland": "nz",
     };
+    REGIONS.forEach((r) => { REGION_BY_KEY[r.key] = r; });
 
     const tzDisplay = document.getElementById("tzDisplay");
     const tzValue = document.getElementById("tzValue");
@@ -347,23 +303,17 @@
 
     // ==================== GEOLOCATION ====================
     function detectRegion() {
-      // Try browser geolocation first
       if (navigator.geolocation) {
         tzValue.textContent = "Requesting…";
         navigator.geolocation.getCurrentPosition(
           async (pos) => {
             try {
               const { latitude, longitude } = pos.coords;
-              // Free reverse-geocode → timezone via timeapi.io
               const res = await fetch(`https://timeapi.io/api/TimeZone/coordinate?latitude=${latitude}&longitude=${longitude}`);
               if (res.ok) {
                 const data = await res.json();
-                const tz = data.timeZone;
-                const region = TZ_TO_REGION[tz];
-                if (region) {
-                  applyRegion(region);
-                  return;
-                }
+                const region = TZ_TO_REGION[data.timeZone];
+                if (region) { applyRegion(region); return; }
               }
             } catch { /* fall through */ }
             fallbackToIntl();
@@ -380,8 +330,7 @@
       let tz = null;
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { }
       const region = tz ? TZ_TO_REGION[tz] : null;
-      if (region) applyRegion(region);
-      else applyRegion("new-york"); // safe default
+      applyRegion(region || "new-york");
     }
 
     function applyRegion(key) {
@@ -391,7 +340,6 @@
       tzValue.textContent = r.label;
       try { localStorage.setItem("ps5jb_region", key); } catch { }
       eyebrowTextEl.textContent = `${r.label} · ${r.local}`;
-      eyebrowEl.classList.remove("placeholder");
       startCountdown();
     }
 
@@ -467,8 +415,7 @@
 
         if (remainingMs <= 0) {
           document.body.classList.add("done");
-          eyebrowEl.innerHTML = '<span class="flake" aria-hidden="true">✦</span><span>It\'s Out — Jailbreak Released</span><span class="flake" aria-hidden="true">✦</span>';
-          document.dispatchEvent(new CustomEvent("jailbreak:done"));
+          eyebrowTextEl.textContent = "It's out — jailbreak released";
           return;
         }
         const delay = 1000 - (now % 1000) + 12;
@@ -479,78 +426,51 @@
 
     // ==================== INIT ====================
     const saved = (function() { try { return localStorage.getItem("ps5jb_region"); } catch { return null; } })();
-    if (saved && REGION_BY_KEY[saved]) {
-      applyRegion(saved);
-    } else {
-      detectRegion();
-    }
+    if (saved && REGION_BY_KEY[saved]) applyRegion(saved);
+    else detectRegion();
 
-    // ==================== SNOW ====================
+    // ==================== SNOW (subtle) ====================
     (() => {
       const canvas = document.getElementById("snow");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let width = 0, height = 0, dpr = 1, flakes = [], celebrationBoost = false;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let width = 0, height = 0, dpr = 1, flakes = [];
       function createFlake(randomY = true) {
-        const depth = 0.35 + Math.random() * 0.65;
-        return { x: Math.random() * width, y: randomY ? Math.random() * height : -12, r: (0.8 + Math.random() * 2.1) * depth, speedY: (18 + Math.random() * 34) * depth, driftAmp: 12 + Math.random() * 26, driftSpeed: 0.4 + Math.random() * 0.8, phase: Math.random() * Math.PI * 2, opacity: (0.22 + Math.random() * 0.52) * depth, tint: Math.random() < 0.1 ? "gold" : "ice" };
+        const depth = 0.35 + Math.random() * 0.75;
+        return {
+          x: Math.random() * width, y: randomY ? Math.random() * height : -10,
+          r: (1 + Math.random() * 2.4) * depth, speedY: (22 + Math.random() * 38) * depth,
+          driftAmp: 14 + Math.random() * 28, driftSpeed: 0.35 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2, opacity: (0.3 + Math.random() * 0.5) * depth,
+        };
       }
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2); width = window.innerWidth; height = window.innerHeight;
         canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const targetCount = Math.max(40, Math.min(110, Math.round((width * height) / 14000)));
+        const targetCount = Math.max(45, Math.min(120, Math.round((width * height) / 13000)));
         if (flakes.length < targetCount) while (flakes.length < targetCount) flakes.push(createFlake(true));
-        else if (flakes.length > targetCount) flakes.length = targetCount;
+        else flakes.length = targetCount;
       }
       let lastTime = performance.now();
       function draw(time) {
         ctx.clearRect(0, 0, width, height);
         const dt = Math.min(0.05, Math.max(0.001, (time - lastTime) / 1000));
-        lastTime = time; const speedMult = celebrationBoost ? 1.45 : 1;
+        lastTime = time;
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          if (!prefersReduced) {
-            f.y += f.speedY * speedMult * dt; f.phase += f.driftSpeed * dt; f.x += Math.sin(f.phase) * f.driftAmp * 0.35 * dt;
-            if (f.y > height + 14) { flakes[i] = createFlake(false); continue; }
-            if (f.x < -14) f.x = width + 12; if (f.x > width + 14) f.x = -12;
-          }
+          f.y += f.speedY * dt; f.phase += f.driftSpeed * dt; f.x += Math.sin(f.phase) * f.driftAmp * 0.3 * dt;
+          if (f.y > height + 10) flakes[i] = createFlake(false);
+          if (f.x < -10) f.x = width + 8; if (f.x > width + 10) f.x = -8;
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = f.tint === "gold" || (celebrationBoost && i % 4 === 0) ? `rgba(255, 224, 148, ${(f.opacity * 0.95).toFixed(3)})` : `rgba(232, 243, 255, ${f.opacity.toFixed(3)})`;
+          ctx.fillStyle = `rgba(246, 246, 247, ${f.opacity.toFixed(3)})`;
           ctx.fill();
         }
-        if (!prefersReduced) requestAnimationFrame(draw);
+        requestAnimationFrame(draw);
       }
-      document.addEventListener("jailbreak:done", () => { celebrationBoost = true; });
       resize(); draw(lastTime);
-      window.addEventListener("resize", () => { resize(); if (prefersReduced) draw(performance.now()); });
-    })();
-
-    // ==================== LIGHTS ====================
-    (() => {
-      const row = document.getElementById("lightsRow");
-      if (!row) return;
-      const colors = ["red", "gold", "green", "ice"];
-      function buildLights() {
-        const width = window.innerWidth;
-        const count = Math.max(9, Math.min(27, Math.round(width / 72)));
-        row.textContent = "";
-        for (let i = 0; i < count; i++) {
-          const padPx = 24;
-          const xNorm = count === 1 ? 0.5 : (padPx + (i / (count - 1)) * (width - padPx * 2)) / width;
-          const wireY = (1 - xNorm) * (1 - xNorm) * 6 + 2 * (1 - xNorm) * xNorm * 30 + xNorm * xNorm * 6;
-          const bulb = document.createElement("span");
-          bulb.className = `bulb ${colors[i % colors.length]}`;
-          bulb.style.setProperty("--drop", `${(wireY + 3).toFixed(1)}px`);
-          bulb.style.setProperty("--twinkle-dur", `${(2.0 + (i % 5) * 0.45).toFixed(2)}s`);
-          bulb.style.setProperty("--twinkle-delay", `${(-1 * ((i * 0.73) % 3.2)).toFixed(2)}s`);
-          row.appendChild(bulb);
-        }
-      }
-      buildLights();
-      let resizeTimer;
-      window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildLights, 150); });
+      window.addEventListener("resize", resize);
     })();
   </script>
 </body>
