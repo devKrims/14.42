@@ -21,6 +21,7 @@
       --accent: 245, 184, 92;
       --holly: 94, 196, 125;
       --berry: 214, 72, 72;
+      --ice: 214, 235, 255;
       --text-hi: #f6f6f7;
       --text-mid: rgba(246, 246, 247, 0.62);
       --text-lo: rgba(246, 246, 247, 0.4);
@@ -48,6 +49,54 @@
     }
 
     #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .lights { position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 2; pointer-events: none; overflow: hidden; }
+    .lights-wire { position: absolute; top: 0; left: 0; width: 100%; height: 40px; }
+    .lights-row { position: relative; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; padding: 0 18px; }
+
+    .bulb {
+      --bulb-color: rgb(var(--accent)); position: relative; width: 8px; height: 13px; margin-top: 1px;
+      border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--bulb-color) 48%, color-mix(in srgb, var(--bulb-color) 70%, #000) 100%);
+      transform: translateY(var(--drop, 0px));
+      animation: twinkle var(--twinkle-dur, 2.6s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+    }
+    .bulb::before {
+      content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 4px; transform: translateX(-50%);
+      border-radius: 2px 2px 1px 1px;
+      background: linear-gradient(180deg, #3a3a40, #16161a);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
+    .bulb.gold { --bulb-color: rgb(var(--accent)); }
+    .bulb.holly { --bulb-color: rgb(var(--holly)); }
+    .bulb.berry { --bulb-color: rgb(var(--berry)); }
+    .bulb.ice { --bulb-color: rgb(var(--ice)); }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.5; transform: translateY(var(--drop, 0px)) scale(0.92);
+        box-shadow: 0 0 2px 1px rgba(255, 255, 255, 0.28) inset,
+                    0 0 6px 1px color-mix(in srgb, var(--bulb-color) 70%, transparent),
+                    0 0 14px 3px color-mix(in srgb, var(--bulb-color) 32%, transparent),
+                    0 0 24px 6px color-mix(in srgb, var(--bulb-color) 12%, transparent);
+      }
+      100% {
+        opacity: 1; transform: translateY(var(--drop, 0px)) scale(1.08);
+        box-shadow: 0 0 3px 1.5px rgba(255, 255, 255, 0.4) inset,
+                    0 0 13px 3px color-mix(in srgb, var(--bulb-color) 85%, transparent),
+                    0 0 30px 8px color-mix(in srgb, var(--bulb-color) 46%, transparent),
+                    0 0 56px 14px color-mix(in srgb, var(--bulb-color) 22%, transparent);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb {
+        animation: none; opacity: 0.95;
+        box-shadow: 0 0 2px 1px rgba(255, 255, 255, 0.35) inset,
+                    0 0 10px 2px color-mix(in srgb, var(--bulb-color) 75%, transparent),
+                    0 0 24px 6px color-mix(in srgb, var(--bulb-color) 38%, transparent);
+      }
+    }
 
     .stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 640px; gap: clamp(2.25rem, 5vh, 3.25rem); }
     .header { display: flex; flex-direction: column; align-items: center; gap: clamp(0.9rem, 2vh, 1.25rem); text-align: center; }
@@ -176,6 +225,14 @@
 <body>
   <div class="glow" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
+
+  <div class="lights" aria-hidden="true">
+    <svg class="lights-wire" viewBox="0 0 1000 40" preserveAspectRatio="none">
+      <path d="M 0 6 Q 500 32 1000 6" fill="none" stroke="rgba(0, 0, 0, 0.35)" stroke-width="2.5" transform="translate(0, 1)" />
+      <path d="M 0 6 Q 500 32 1000 6" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1.25" />
+    </svg>
+    <div class="lights-row" id="lightsRow"></div>
+  </div>
 
   <main class="stage">
     <div class="header">
@@ -428,6 +485,32 @@
     const saved = (function() { try { return localStorage.getItem("ps5jb_region"); } catch { return null; } })();
     if (saved && REGION_BY_KEY[saved]) applyRegion(saved);
     else detectRegion();
+
+    // ==================== LIGHTS ====================
+    (() => {
+      const row = document.getElementById("lightsRow");
+      if (!row) return;
+      const colors = ["gold", "holly", "berry", "ice"];
+      function buildLights() {
+        const width = window.innerWidth;
+        const count = Math.max(8, Math.min(24, Math.round(width / 80)));
+        row.textContent = "";
+        for (let i = 0; i < count; i++) {
+          const padPx = 18;
+          const xNorm = count === 1 ? 0.5 : (padPx + (i / (count - 1)) * (width - padPx * 2)) / width;
+          const wireY = (1 - xNorm) * (1 - xNorm) * 6 + 2 * (1 - xNorm) * xNorm * 32 + xNorm * xNorm * 6;
+          const bulb = document.createElement("span");
+          bulb.className = `bulb ${colors[i % colors.length]}`;
+          bulb.style.setProperty("--drop", `${(wireY + 2).toFixed(1)}px`);
+          bulb.style.setProperty("--twinkle-dur", `${(2.0 + (i % 5) * 0.4).toFixed(2)}s`);
+          bulb.style.setProperty("--twinkle-delay", `${(-1 * ((i * 0.67) % 3)).toFixed(2)}s`);
+          row.appendChild(bulb);
+        }
+      }
+      buildLights();
+      let resizeTimer;
+      window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildLights, 150); });
+    })();
 
     // ==================== SNOW (subtle) ====================
     (() => {
